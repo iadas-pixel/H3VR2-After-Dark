@@ -1,0 +1,25 @@
+# Publishes a finished build. Push a branch upload/<version> holding H3VR2_AfterDark_<version>.qmod and NOTES.md:
+# it becomes release v<version>, and the branch is deleted.
+name: release
+on:
+  push:
+    branches: ['upload/**']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version="${BRANCH#upload/}"
+          file="H3VR2_AfterDark_${version}.qmod"
+          unzip -p "$file" mod.json | jq -e --arg v "$version" '.version == $v' > /dev/null
+          sha256sum "$file"
+          gh release create "v${version}" "$file" --target main --title "After Dark ${version}" --notes-file NOTES.md
+          gh api -X DELETE "repos/${GITHUB_REPOSITORY}/git/refs/heads/${BRANCH}"

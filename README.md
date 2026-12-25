@@ -24,7 +24,7 @@ Everything is bought in VendOS. The mod adds nothing to Facility: no Power Outag
 2. **Remove After Dark Thermal** if you have it, and any older After Dark. Both are part of this mod now.
 3. Add the `.qmod` in your mod manager and start the game.
 
-Made for game version `20261215C` and a Scotland2 mod loader. In multiplayer (H3MP2) everybody should have the same version.
+Made for game version `20261221A` and a Scotland2 mod loader. In multiplayer (H3MP2) everybody should have the same version.
 
 ## Controls
 
